@@ -25,6 +25,11 @@ import javax.swing.border.SoftBevelBorder;
 import javax.swing.border.BevelBorder;
 import java.awt.Component;
 import java.awt.Rectangle;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.print.PrinterException;
+import java.awt.event.ActionEvent;
+import java.awt.FlowLayout;
 
 public class ViewAll extends JFrame {
 
@@ -113,6 +118,29 @@ public class ViewAll extends JFrame {
 		lblNewLabel.setFont(new Font("Yu Gothic UI Semibold", Font.BOLD, 32));
 		lblNewLabel.setBorder(new SoftBevelBorder(BevelBorder.RAISED, null, null, null, null));
 		contentPane.add(lblNewLabel, BorderLayout.NORTH);
+		
+		JPanel panel = new JPanel();
+		contentPane.add(panel, BorderLayout.SOUTH);
+		panel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		
+		JButton btnNewButton = new JButton("Print");
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+					table.print();
+				} catch (PrinterException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
+			}
+		});
+		btnNewButton.setFont(new Font("Yu Gothic UI Semilight", Font.PLAIN, 16));
+		btnNewButton.setVerticalAlignment(SwingConstants.BOTTOM);
+		btnNewButton.setHorizontalAlignment(SwingConstants.LEFT);
+		btnNewButton.setBounds(new Rectangle(3, 243, 0, 0));
+		btnNewButton.setAlignmentY(1.0f);
+		btnNewButton.setAlignmentX(1.0f);
+		panel.add(btnNewButton);
 
 	}
 }

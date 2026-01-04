@@ -19,19 +19,16 @@ import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.Cursor;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import javax.swing.GroupLayout;
 import javax.swing.GroupLayout.Alignment;
 import javax.swing.LayoutStyle.ComponentPlacement;
-import javax.swing.JInternalFrame;
-import java.awt.BorderLayout;
+
 
 public class EmployeeMenu extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-
+	
 	/**
 	 * Launch the application.
 	 */
@@ -90,12 +87,6 @@ public class EmployeeMenu extends JFrame {
 		});
 		AddEmployeeButton.setHorizontalTextPosition(SwingConstants.CENTER);
 		AddEmployeeButton.setFont(new Font("Yu Gothic Medium", Font.BOLD, 14));
-		
-		
-		
-		
-		
-		
 		JButton btnDeleteEmployee = new JButton("Delete Employee");
 		btnDeleteEmployee.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -141,12 +132,17 @@ public class EmployeeMenu extends JFrame {
 		btnUpdateEmployeeDetails.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String s = JOptionPane.showInputDialog("Enter Employee Id to update");
-				if(s==null || s.trim().isEmpty()) {
+				if(s!=null || !s.trim().isEmpty()) {
 					try {
 						int id = Integer.parseInt(s);
+						UpdateEmployeeFrame.getFrame(id);
 					}catch(NumberFormatException es) {
 						JOptionPane.showMessageDialog(btnUpdateEmployeeDetails, "Invalid Id");
 					}
+				}else {
+					JOptionPane.showMessageDialog(btnUpdateEmployeeDetails, "Please Enter Valid ID");
+					return;
+
 				}
 
 			}

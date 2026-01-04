@@ -66,7 +66,7 @@ public class FindEmployeeFrame extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
-		
+
 		panel = new JPanel();
 		contentPane.add(panel, BorderLayout.CENTER);
 		SpringLayout sl_panel = new SpringLayout();
@@ -97,7 +97,7 @@ public class FindEmployeeFrame extends JFrame {
 		DetailPanel.setBackground(new Color(0, 255, 255));
 		panel.add(DetailPanel);
 		DetailPanel.setLayout(null);
-		
+
 		JLabel lblNewLabel_1 = new JLabel("Employee Details");
 		lblNewLabel_1.setBounds(161, 5, 125, 22);
 		lblNewLabel_1.setFont(new Font("Yu Gothic UI Semibold", Font.BOLD, 16));
@@ -156,31 +156,22 @@ public class FindEmployeeFrame extends JFrame {
 						ps = con.prepareStatement("Select e.EmployeeId,e.EmployeeName,e.salary,d.departmentName from Employees e join departments d on e.departmentId = d.departmentId where e.Employeeid = ?");
 						ps.setInt(1, id);
 						rs = ps.executeQuery();
-						
-						if(!rs.next()){
-							JOptionPane.showMessageDialog(btnNewButton,"No Details found please use valid name or id","Not Found",JOptionPane.ERROR_MESSAGE);
-							return;
-						}else{
-						IdDisplayField.setText(String.valueOf(rs.getInt(1)));
-						NameDisplayField.setText(rs.getString(2));
-						SalDisplayField.setText(String.valueOf(rs.getInt(3)));
-						DeptDisplayField.setText(rs.getString(4));
-						}
-					}else {
+					}
+					else {
 						ps = con.prepareStatement("Select e.EmployeeId,e.EmployeeName,e.salary,d.departmentName from Employees e join departments d on e.departmentId = d.departmentId where e.EmployeeName like ?");
 						ps.setString(1, nameId);;
 						rs = ps.executeQuery();
-						
-						if(!rs.next()){
-							JOptionPane.showMessageDialog(btnNewButton,"No Details found please use valid name or id","Not Found",JOptionPane.ERROR_MESSAGE);
-							return;
-						}else{
-						IdDisplayField.setText(String.valueOf(rs.getInt(1)));
-						NameDisplayField.setText(rs.getString(2));
-						SalDisplayField.setText(String.valueOf(rs.getInt(3)));
-						DeptDisplayField.setText(rs.getString(4));
-						}
 					}
+					if(!rs.next()){
+						JOptionPane.showMessageDialog(btnNewButton,"No Details found please use valid name or id","Not Found",JOptionPane.ERROR_MESSAGE);
+						return;
+					}else{
+					IdDisplayField.setText(String.valueOf(rs.getInt(1)));
+					NameDisplayField.setText(rs.getString(2));
+					SalDisplayField.setText(String.valueOf(rs.getInt(3)));
+					DeptDisplayField.setText(rs.getString(4));
+					}
+			
 					
 				}catch(Exception ex) {
 					ex.printStackTrace();
